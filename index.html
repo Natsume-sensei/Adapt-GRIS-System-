@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADAPT-GRIS System — SEM TPB × Disaster Community Resilience</title>
+  <meta name="description" content="ADAPT-GRIS System — Adaptive Ecosystem & Group Resilience Simulation. SEM TPB × Disaster Community Resilience." />
+
+  <!-- Tailwind via CDN (kompatibel offline ringan; bisa diganti tailwind compiled) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: "#F7F7F5",
+            foreground: "#1A1A1A",
+            primary: { DEFAULT: "#2F4F4F", foreground: "#F7F7F5" },
+            secondary: { DEFAULT: "#A3B18A", foreground: "#1A1A1A" },
+            accent: { DEFAULT: "#D97757", foreground: "#FFFFFF" },
+            muted: { DEFAULT: "#EAEAE8", foreground: "#595959" },
+            border: "#DCDCDA",
+          },
+          fontFamily: {
+            display: ['"Cabinet Grotesk"', '"IBM Plex Sans"', "sans-serif"],
+            sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,900,800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-background text-foreground font-sans">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/75 border-b border-border">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#/" class="flex items-center gap-3" data-testid="logo-link">
+        <div class="h-9 w-9 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-lg">ADAPT-GRIS System</div>
+          <div class="text-xs text-muted-foreground">Adaptive Ecosystem &amp; Group Resilience Simulation</div>
+        </div>
+      </a>
+      <nav id="nav" class="hidden md:flex items-center gap-1"></nav>
+    </div>
+    <nav id="nav-mobile" class="md:hidden flex items-center gap-1 overflow-x-auto px-4 pb-3"></nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="app" class="max-w-7xl mx-auto px-6 py-10"></main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-border mt-16">
+    <div class="max-w-7xl mx-auto px-6 py-6 text-sm text-muted-foreground flex flex-col md:flex-row justify-between gap-2">
+      <span>© <span id="year"></span> ADAPT-GRIS System · Feryl Ilyasa · Prof. Dr. Henita Rahmayanti, M.Si. · Prof. Dr. Ir. Bagus Sumargo, M.Si.</span>
+      <span class="font-mono">Luaran Disertasi · Penelitian Akademik</span>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- CONFIG: ganti BACKEND_URL sesuai server FastAPI Anda -->
+  <script>
+    window.ADAPT_CONFIG = {
+      BACKEND_URL: "http://localhost:8001"   // ← ganti dengan URL backend Anda
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
